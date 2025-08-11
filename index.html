@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certamen Reader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title clickable" onclick="showScreen('welcome')">Certamen Reader</h1>
+            <div class="header-controls">
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="theme-toggle-input">
+                    <label for="themeToggle" class="theme-toggle-label">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                        <span class="theme-toggle-slider"></span>
+                    </label>
+                </div>
+                <button class="btn btn-secondary" onclick="showUploadModal()">
+                    <i class="fas fa-upload"></i>
+                    <span>Import</span>
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('library')">
+                    <i class="fas fa-book"></i>
+                    <span>Library</span>
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('stats')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Stats</span>
+                </button>
+                <button class="btn btn-primary play-btn" onclick="showPlayOptions()">
+                    <i class="fas fa-play"></i>
+                    <span>Play</span>
+                </button>
+                <div class="user-menu">
+                    <span class="current-user" id="currentUser">Guest</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Login Screen -->
+            <div id="login" class="screen">
+                <div class="login-content">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <h1>Welcome to Certamen Reader</h1>
+                            <p>Sign in to access your questions and progress</p>
+                        </div>
+                        
+                        <form class="login-form" id="loginForm">
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" name="username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary login-btn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Sign In</span>
+                            </button>
+                        </form>
+                        
+                        <div class="login-footer">
+                            <p>Don't have an account? <a href="#" onclick="showRegister()">Create one</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Screen -->
+            <div id="register" class="screen">
+                <div class="register-content">
+                    <div class="register-card">
+                        <div class="register-header">
+                            <h1>Create Account</h1>
+                            <p>Join the Certamen community</p>
+                        </div>
+                        
+                        <form class="register-form" id="registerForm">
+                            <div class="form-group">
+                                <label for="regUsername">Username</label>
+                                <input type="text" id="regUsername" name="username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="regPassword">Password</label>
+                                <input type="password" id="regPassword" name="password" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary register-btn">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Create Account</span>
+                            </button>
+                        </form>
+                        
+                        <div class="register-footer">
+                            <p>Already have an account? <a href="#" onclick="showLogin()">Sign in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Screen -->
+            <div id="welcome" class="screen active">
+                <!-- Animated Background -->
+                <div class="animated-background">
+                    <div class="particle-field">
+                        <div class="particle" data-speed="0.5"></div>
+                        <div class="particle" data-speed="0.8"></div>
+                        <div class="particle" data-speed="1.2"></div>
+                        <div class="particle" data-speed="0.6"></div>
+                        <div class="particle" data-speed="1.0"></div>
+                        <div class="particle" data-speed="0.7"></div>
+                        <div class="particle" data-speed="0.9"></div>
+                        <div class="particle" data-speed="1.1"></div>
+                    </div>
+                    <div class="gradient-orbs">
+                        <div class="orb orb-1"></div>
+                        <div class="orb orb-2"></div>
+                        <div class="orb orb-3"></div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="welcome-content">
+                    <!-- Hero Section -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <!-- Animated Badge -->
+                            <div class="hero-badge animate-badge">
+                                <div class="badge-glow"></div>
+                                <span class="badge-icon">⚡</span>
+                                <span class="badge-text">Master Latin Excellence</span>
+                            </div>
+
+                            <!-- Main Title with Typing Effect -->
+                                                   <h1 class="hero-title">
+                           <span class="title-line animate-title">Master</span>
+                           <span class="title-line animate-title-delay">
+                               <span class="gradient-text">Certamen</span>
+                           </span>
+                       </h1>
+
+                            <!-- Animated Description -->
+                                                   <p class="hero-description animate-description">
+                           Lock in on certamen!
+                       </p>
+
+                            <!-- Hero Actions -->
+                            <div class="hero-actions">
+                                <button class="hero-btn primary" onclick="showPlayOptions()">
+                                    <div class="btn-content">
+                                        <i class="fas fa-play"></i>
+                                        <span>Start Practice</span>
+                                    </div>
+                                </button>
+                                <button class="btn btn-secondary glass-effect" onclick="showScreen('library')">
+                                    <i class="fas fa-book"></i>
+                                    <span>Browse Library</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3D Visual Elements -->
+                        <div class="hero-visual">
+                            <div class="visual-container">
+                                <!-- Floating Architecture -->
+                                <div class="floating-architecture">
+                                    <div class="building colosseum-3d">
+                                        <span class="building-emoji">🏛️</span>
+                                    </div>
+                                    <div class="building pantheon-3d">
+                                        <span class="building-emoji">🏺</span>
+                                    </div>
+                                    <div class="building forum-3d">
+                                        <span class="building-emoji">🏟️</span>
+                                    </div>
+                                </div>
+
+                                <!-- Floating Elements -->
+                                <div class="floating-elements">
+                                    <div class="floating-icon laurel-wreath">
+                                        <span class="emoji-icon">🏆</span>
+                                    </div>
+                                    <div class="floating-icon scroll">
+                                        <span class="emoji-icon">📜</span>
+                                    </div>
+                                    <div class="floating-icon column">
+                                        <span class="emoji-icon">🏛️</span>
+                                    </div>
+                                    <div class="floating-icon coin">
+                                        <span class="emoji-icon">🪙</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Section -->
+                    <div class="stats-section">
+                                                  <div class="section-header">
+                              <h2 class="section-title">
+                                  <span class="title-underline">Your</span> Performance
+                              </h2>
+                              <p class="section-subtitle">Track your progress and achievements</p>
+                          </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card animate-card" onclick="showScreen('stats')">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Overall Stats</h3>
+                                <p>View comprehensive performance analytics</p>
+                                <div class="stat-action">
+                                    <span>View Details</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card animate-card" onclick="showScreen('library')">
+                                <div class="stat-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h3>Question Library</h3>
+                                <p>Browse and organize your question collection</p>
+                                <div class="stat-action">
+                                    <span>Explore</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card animate-card" onclick="showUploadModal()">
+                                <div class="stat-icon">
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <h3>Import Questions</h3>
+                                <p>Add new questions to expand your practice</p>
+                                <div class="stat-action">
+                                    <span>Upload</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card animate-card" onclick="showScreen('settings')">
+                                <div class="stat-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <h3>Preferences</h3>
+                                <p>Customize your learning experience</p>
+                                <div class="stat-action">
+                                    <span>Configure</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                   <!-- Stats Preview -->
+                               <div class="stats-preview">
+                    <div class="stat-item animate-stat">
+                        <div class="stat-glow"></div>
+                        <div class="stat-number" id="homeTotalQuestions">0</div>
+                        <div class="stat-label">Questions Available</div>
+                    </div>
+                    <div class="stat-item animate-stat">
+                        <div class="stat-glow"></div>
+                        <div class="stat-number" id="homeTotalCategories">0</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                    <div class="stat-item animate-stat">
+                        <div class="stat-glow"></div>
+                        <div class="stat-number" id="homeBestScore">0</div>
+                        <div class="stat-label">Best Score</div>
+                    </div>
+                    <div class="stat-item animate-stat">
+                        <div class="stat-glow"></div>
+                        <div class="stat-number" id="homeTotalSessions">0</div>
+                        <div class="stat-label">Practice Sessions</div>
+                    </div>
+                </div>
+
+                                   <!-- Optional Login Section -->
+               <div class="login-cta">
+                   <div class="cta-content">
+                       <h3>Want to save your progress?</h3>
+                       <p>Create an account to track your performance across devices</p>
+                       <button class="btn btn-outline" onclick="showScreen('login')">
+                           <i class="fas fa-user-plus"></i>
+                           <span>Sign Up (Optional)</span>
+                       </button>
+                   </div>
+               </div>
+                </div>
+            </div>
+
+            <!-- Library Screen -->
+            <div id="library" class="screen">
+                <div class="library-header">
+                    <h2><i class="fas fa-book"></i> Question Library</h2>
+                    <p>Manage your imported question sets and practice materials</p>
+                </div>
+                
+                <div class="library-content">
+                    <div class="library-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalQuestions">0</div>
+                            <div class="stat-label">Total Questions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalCategories">0</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalFiles">0</div>
+                            <div class="stat-label">CSV Files</div>
+                        </div>
+                    </div>
+                    
+                    <div class="library-sections">
+                        <div class="library-section">
+                            <h3><i class="fas fa-folder"></i> Question Sets</h3>
+                            <div class="question-sets" id="questionSets">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No question sets imported yet</p>
+                                    <button class="btn btn-primary" onclick="showUploadModal()">
+                                        <i class="fas fa-upload"></i>
+                                        <span>Import Your First Set</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="library-actions" id="libraryActions" style="display: none;">
+                                <button class="btn btn-secondary" onclick="removeSampleQuestions()">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Remove Sample Questions</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="library-section">
+                            <h3><i class="fas fa-tags"></i> Categories</h3>
+                            <div class="category-grid" id="categoryGrid">
+                                <div class="empty-state">
+                                    <i class="fas fa-tags"></i>
+                                    <p>No categories available</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Page -->
+            <div id="category" class="screen">
+                <div class="category-header">
+                    <button class="btn btn-secondary back-btn" onclick="showScreen('library')">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Library</span>
+                    </button>
+                    <h2 id="categoryTitle">Category</h2>
+                    <div class="category-stats">
+                        <div class="stat-badge">
+                            <span class="stat-number" id="categoryQuestionCount">0</span>
+                            <span class="stat-label">Questions</span>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-number" id="categoryTossupCount">0</span>
+                            <span class="stat-label">Tossups</span>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-number" id="categoryBonusCount">0</span>
+                            <span class="stat-label">Bonuses</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="question-sections">
+                        <div class="question-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-question-circle"></i> Tossups</h3>
+                                <button class="btn btn-primary" onclick="startPracticeWithCategory('tossup')">
+                                    <i class="fas fa-play"></i>
+                                    <span>Practice Tossups</span>
+                                </button>
+                            </div>
+                            <div class="questions-grid" id="tossupsGrid"></div>
+                        </div>
+                        
+                        <div class="question-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-star"></i> Bonuses</h3>
+                                <button class="btn btn-primary" onclick="startPracticeWithCategory('bonus')">
+                                    <i class="fas fa-play"></i>
+                                    <span>Practice Bonuses</span>
+                                </button>
+                            </div>
+                            <div class="questions-grid" id="bonusesGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Screen -->
+            <div id="practice" class="screen">
+                <div class="practice-header">
+                    <div class="practice-info">
+                        <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+                        <div class="practice-timer" id="practiceTimer">00:00</div>
+                    </div>
+                    <div class="practice-controls">
+                        <button class="btn btn-secondary" onclick="endPractice()">
+                            <i class="fas fa-stop"></i>
+                            <span>End Practice</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-metadata">
+                        <span class="question-category" id="questionCategory">Category</span>
+                    </div>
+                    
+                    <div class="question-text" id="questionText">
+                        Click "Start Practice" to begin your session.
+                    </div>
+                    
+                    <div class="buzzer-section">
+                        <button class="buzzer-btn" id="buzzerBtn" onclick="buzzIn()" disabled>
+                            <i class="fas fa-hand-paper"></i>
+                            <span>BUZZ IN</span>
+                        </button>
+                        <p class="buzzer-hint">Buzz in to stop the question and answer immediately</p>
+                    </div>
+                    
+                                            <div class="answer-section" id="answerSection" style="display: none;">
+                            <div class="answer-timer-container">
+                                <div class="answer-timer" id="answerTimer">5</div>
+                                <div class="timer-label">seconds to answer</div>
+                            </div>
+                            
+                        <div class="answer-input-group">
+                                <input type="text" id="answerInput" placeholder="Type your answer here..." autocomplete="off">
+                                <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">
+                                <i class="fas fa-check"></i>
+                                <span>Submit</span>
+                            </button>
+                        </div>
+                        
+                        <div class="answer-feedback" id="answerFeedback" style="display: none;"></div>
+                        
+                            <div class="next-question-section" id="nextQuestionSection" style="display: none;">
+                                <button class="btn btn-primary btn-large" onclick="nextQuestion()">
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span>Next Question</span>
+                                </button>
+                                <p class="shortcut-hint">Press <kbd>N</kbd> to continue</p>
+                            </div>
+                        </div>
+                    
+                    <div class="practice-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results" class="screen">
+                <div class="results-content">
+                    <h2>Practice Complete!</h2>
+                    
+                    <div class="results-summary">
+                        <div class="result-stat">
+                            <span class="stat-label">Score</span>
+                            <span class="stat-value" id="finalScore">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">Questions Completed</span>
+                            <span class="stat-value" id="questionsCompleted">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">Correct Answers</span>
+                            <span class="stat-value" id="correctAnswers">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">Accuracy</span>
+                            <span class="stat-value" id="accuracy">0%</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">Time</span>
+                            <span class="stat-value" id="totalTime">00:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-controls">
+
+                        <button class="btn btn-secondary btn-large" onclick="startPractice()">
+                            <i class="fas fa-redo"></i>
+                            <span>Practice Again</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Screen -->
+            <div id="stats" class="screen">
+                <div class="stats-content">
+                    <h2>Your Statistics</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalSessions">0</div>
+                            <div class="stat-label">Total Sessions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalQuestions">0</div>
+                            <div class="stat-label">Questions Answered</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="avgScore">0</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="bestScore">0</div>
+                            <div class="stat-label">Best Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTime">0</div>
+                            <div class="stat-label">Total Time (min)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="streak">0</div>
+                            <div class="stat-label">Current Streak</div>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-controls">
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Screen -->
+            <div id="settings" class="screen">
+                <div class="settings-content">
+                    <h2>Settings</h2>
+                    
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-gamepad"></i> Practice Settings</h3>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="defaultCategory">Default Category</label>
+                                <select id="defaultCategory" class="modern-select">
+                                    <option value="">All Categories</option>
+                                    <option value="History">History</option>
+                                    <option value="Mythology">Mythology</option>
+                                    <option value="Language">Language</option>
+                                    <option value="Literature">Literature</option>
+                                    <option value="Culture">Culture</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-clock"></i> Reading Settings</h3>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="readingSpeed">Reading Speed</label>
+                                <div class="slider-container">
+                                    <input type="range" id="readingSpeed" min="1" max="100" value="50" class="slider" step="1">
+                                    <span class="slider-value" id="readingSpeedValue">50</span>
+                                </div>
+                                <small>1 = Very Slow, 100 = Very Fast (reading aloud)</small>
+                            </div>
+                            <div class="setting-group">
+                                <label for="strictness">Answer Strictness</label>
+                                <div class="slider-container">
+                                    <input type="range" id="strictness" min="1" max="10" value="7" class="slider" step="1">
+                                    <span class="slider-value" id="strictnessValue">7</span>
+                                </div>
+                                <small>1 = Very Lenient, 10 = Very Strict</small>
+                            </div>
+                            <div class="setting-group">
+                                <label for="showTimer">Show Timer</label>
+                                <div class="toggle-container">
+                                    <input type="checkbox" id="showTimer" class="toggle-input" checked>
+                                    <label for="showTimer" class="toggle-label">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-palette"></i> Appearance</h3>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="fontSize">Font Size</label>
+                                <div class="slider-container">
+                                    <input type="range" id="fontSize" min="0" max="2" value="1" class="slider" step="1">
+                                    <span class="slider-value" id="fontSizeValue">Medium</span>
+                                </div>
+                                <small>Small • Medium • Large</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h3>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="enableShortcuts">Enable Keyboard Shortcuts</label>
+                                <div class="toggle-container">
+                                    <input type="checkbox" id="enableShortcuts" class="toggle-input" checked>
+                                    <label for="enableShortcuts" class="toggle-label">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shortcuts-info">
+                            <p><strong>Available Shortcuts:</strong></p>
+                            <p>• <kbd>Space</kbd> - Buzz in</p>
+                            <p>• <kbd>Enter</kbd> - Submit answer</p>
+                            <p>• <kbd>N</kbd> - Next question</p>
+                            <p>• <kbd>Escape</kbd> - End practice</p>
+                        </div>
+                    </div>
+
+                    <div class="practice-controls">
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Play Options Modal -->
+    <div id="playOptionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Practice Options</h3>
+                <button class="close-btn" onclick="hidePlayOptionsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="play-options">
+                    <div class="option-group">
+                        <label for="practiceYear">Year:</label>
+                        <select id="practiceYear" class="modern-select">
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="practiceRound">Round:</label>
+                        <select id="practiceRound" class="modern-select">
+                            <option value="1">Round 1</option>
+                            <option value="2">Round 2</option>
+                            <option value="3">Round 3</option>
+                            <option value="4">Round 4</option>
+                            <option value="5">Round 5</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="practiceType">Question Type:</label>
+                        <select id="practiceType" class="modern-select">
+                            <option value="all">All Questions</option>
+                            <option value="tossup">Tossups Only</option>
+                            <option value="bonus">Bonuses Only</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="play-actions">
+                    <button class="btn btn-secondary" onclick="hidePlayOptionsModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="startPracticeWithOptions()">
+                        <i class="fas fa-play"></i>
+                        <span>Start Practice</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSV Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import Questions</h3>
+                <button class="close-btn" onclick="hideUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Upload a CSV file with your questions. The file should have columns for question text, answer, category, difficulty, type, and round number.</p>
+                
+                <div class="upload-options">
+                    <div class="option-group">
+                        <label for="uploadYear">Year:</label>
+                        <input type="number" id="uploadYear" placeholder="2024" min="2000" max="2030" class="modern-select">
+                    </div>
+                    <div class="option-group">
+                        <label for="uploadRound">Round Column:</label>
+                        <select id="uploadRound" class="modern-select">
+                            <option value="">Select column name</option>
+                            <option value="round">round</option>
+                            <option value="Round">Round</option>
+                            <option value="ROUND">ROUND</option>
+                            <option value="round_number">round_number</option>
+                            <option value="Round Number">Round Number</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="file-upload-area" id="fileUploadArea">
+                    <input type="file" id="csvFile" accept=".csv" style="display: none;" onchange="handleFileSelect(event)">
+                    <button class="btn btn-secondary" onclick="document.getElementById('csvFile').click()">
+                        <i class="fas fa-upload"></i>
+                        <span>Choose File</span>
+                    </button>
+                    <span class="file-name" id="fileName">No file selected</span>
+                </div>
+                
+                <div class="upload-actions">
+                    <button class="btn btn-secondary" onclick="hideUploadModal()">Cancel</button>
+                    <button class="btn btn-primary" id="uploadBtn" onclick="processCSVFile()" disabled>
+                        <i class="fas fa-upload"></i>
+                        <span>Upload & Process</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="database.js"></script>
+    <script src="questionManager.js"></script>
+    <script src="main.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "certamen-reader-v2",
+  "version": "1.0.0",
+  "description": "A minimalistic Certamen quiz application built for the web",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Web app - no build step needed'"
+  },
+  "keywords": ["certamen", "quizbowl", "quiz", "web"],
+  "author": "Certamen Reader Team",
+  "license": "MIT",
+  "dependencies": {
+    "uuid": "^9.0.1"
+  }
+}
